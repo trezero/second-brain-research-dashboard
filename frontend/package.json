@@ -1,11 +1,16 @@
 {
-  "name": "frontend",
+  "name": "@trinity/a2ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
+  "exports": {
+    ".": "./src/components/A2UI/index.ts",
+    "./renderer": "./src/components/A2UIRenderer.tsx"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
