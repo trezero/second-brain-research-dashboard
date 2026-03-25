@@ -215,6 +215,11 @@ async def root_handler(request: Request):
     return await root_get_endpoint(request)
 
 
+# Mount A2UI REST API alongside AG-UI endpoint
+from a2ui_service_api import app as a2ui_app
+
+app.mount("/a2ui", a2ui_app)
+
 # Add routes to the app
 app.routes.append(Route("/", root_handler, methods=["GET", "POST"]))
 app.routes.append(Route("/info", info_endpoint, methods=["GET"]))
@@ -240,6 +245,8 @@ async def startup():
     print(f"[*] AG-UI endpoint: POST http://localhost:{BACKEND_PORT}/")
     print(f"[*] Info endpoint: GET http://localhost:{BACKEND_PORT}/info")
     print(f"[*] Health endpoint: GET http://localhost:{BACKEND_PORT}/health")
+    print(f"[*] A2UI health: GET http://localhost:{BACKEND_PORT}/a2ui/health")
+    print(f"[*] A2UI generate: POST http://localhost:{BACKEND_PORT}/a2ui/api/a2ui/generate")
 
     api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
